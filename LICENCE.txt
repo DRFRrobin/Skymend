@@ -1,0 +1,29 @@
+Copyright (c) 2026 DRFR_robin. Tous droits réservés.
+
+1. AUTORISATION
+Vous pouvez télécharger, installer et utiliser gratuitement ce jeu
+pour un usage personnel et non commercial. Vous pouvez diffuser des
+vidéos, streams et captures d'écran du jeu, y compris monétisés.
+
+2. INTERDICTIONS
+Sauf autorisation écrite préalable de l'auteur, il est interdit de :
+- redistribuer, vendre ou louer le jeu ;
+- le modifier ou créer des œuvres dérivées ;
+- le décompiler ou en extraire le code, sauf dans les cas où la loi
+  l'autorise ;
+- réutiliser ses images, sons, textes ou autres ressources.
+
+3. MISES À JOUR
+Le jeu se connecte à GitHub pour rechercher, télécharger et installer
+ses mises à jour. Cette licence s'applique aussi à celles-ci.
+
+4. GARANTIE ET RESPONSABILITÉ
+Le jeu est fourni « en l'état », sans garantie, dans les limites
+permises par la loi.
+
+5. AUTRES DROITS
+Les composants tiers restent soumis à leurs propres licences. Les
+droits accordés par les conditions d'utilisation de GitHub restent
+applicables.
+
+Contact : drfr.robin@gmail.com
