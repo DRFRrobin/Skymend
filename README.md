@@ -53,7 +53,7 @@ Là où l'air redevient pur, la brume se lève, l'herbe repousse, les arbres ref
 
 Aucun droit d'administrateur n'est demandé.
 
-**Les mises à jour sont automatiques.** Quand une nouvelle version sort, le lanceur la télécharge et l'installe tout seul. Tes parties sont gardées. Les nouveautés de chaque version sont sur la page [Releases](https://github.com/DRFRrobin/Skymend/releases).
+**Les mises à jour sont automatiques.** Quand une nouvelle version sort, le lanceur la télécharge et l'installe tout seul. Tes parties sont gardées. La page « Téléchargement » du lanceur montre l'avancée, la vitesse et le temps restant, avec une pause. La page « Nouveautés » raconte ce que chaque version apporte, comme la page [Releases](https://github.com/DRFRrobin/Skymend/releases).
 
 ## Commandes
 
