@@ -1,0 +1,45 @@
+# Publie une version de Skymend, puis efface la branche qui l'a apportée.
+#
+# `installateur/publier.sh` (dépôt du code) envoie une branche avec un dossier `envoi/` :
+# version, notes.md, empreinte et Skymend-Installation.exe. Rien de tout cela ne va dans `main`.
+name: Publier une version
+
+on:
+  push:
+    branches-ignore: [main]
+    paths: ["envoi/version"]
+
+permissions:
+  contents: write
+
+concurrency: publier
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BRANCHE: ${{ github.ref_name }}
+      COMMIT: ${{ github.sha }}
+    steps:
+      - name: Lire l'envoi
+        run: |
+          git init -q .
+          git fetch -q --depth 1 "https://github.com/$GH_REPO.git" "$COMMIT"
+          git checkout -q FETCH_HEAD
+          version=$(cat envoi/version)
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "$(cat envoi/empreinte)  envoi/Skymend-Installation.exe" | sha256sum --check
+          echo "TAG=v$version" >> "$GITHUB_ENV"
+      - name: Publier
+        run: |
+          # En brouillon jusqu'à ce que l'installateur soit arrivé en entier : les joueurs
+          # reçoivent la version dès qu'elle est publique.
+          gh release create "$TAG" --draft --target main --title "Skymend ${TAG#v}" \
+            --notes-file envoi/notes.md envoi/Skymend-Installation.exe
+          recu=$(gh release view "$TAG" --json assets --jq '.assets[0].digest')
+          [ "$recu" = "sha256:$(cat envoi/empreinte)" ]
+          gh release edit "$TAG" --draft=false --latest
+      - name: Effacer la branche d'envoi
+        run: gh api -X DELETE "repos/$GH_REPO/git/refs/heads/$BRANCHE"
