@@ -76,7 +76,7 @@ Toutes les touches se changent dans les réglages, et une manette marche aussi.
 
 ## Un problème ?
 
-- **Le jeu plante au démarrage** : dans le lanceur, essaie « Jouer avec Vulkan », ou baisse la qualité dans « Affichage ».
+- **Le jeu plante au démarrage** : dans le lanceur, choisis l'autre « Moteur graphique » (DirectX 12 ou Vulkan), ou baisse la qualité dans « Affichage ».
 - **Autre souci** : [ouvre un ticket](https://github.com/DRFRrobin/Skymend/issues) et joins le journal, que tu trouves dans « Aide » puis « Voir le journal ».
 
 Pour désinstaller Skymend, passe par les applications installées de Windows. Le désinstalleur te demande si tu veux garder tes parties.
